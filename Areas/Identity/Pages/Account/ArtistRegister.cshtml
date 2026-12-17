@@ -1,0 +1,74 @@
+@page "/Account/ArtistRegister"
+@model ArtistRegisterModel
+@{
+    ViewData["Title"] = "New artist account";
+    Layout = "_AuthLayout";
+    ViewData["ExternalHeading"] = "Or sign up with";
+    ViewData["ExternalIsArtist"] = true;
+    ViewData["ExternalIsRegistration"] = true;
+    ViewData["ReturnUrl"] = Url.Page("./ArtistLogin", pageHandler: "Complete");
+}
+
+<div class="it-auth-card">
+    <div class="ac-entry-role">Artist account</div>
+    <h1 class="it-auth-title">Join the Studio</h1>
+
+    <nav class="it-auth-tabs" aria-label="Artist account">
+        <a class="it-auth-tab" asp-page="/Account/ArtistLogin">Sign in</a>
+        <a class="it-auth-tab active" aria-current="page" asp-page="/Account/ArtistRegister">New artist</a>
+    </nav>
+
+    <form method="post" class="it-auth-form ac-entry-signup">
+        <div asp-validation-summary="ModelOnly" class="it-auth-alert" role="alert"></div>
+        <div class="it-auth-field">
+            <label asp-for="Input.StageName">Stage name</label>
+            <input asp-for="Input.StageName" class="it-auth-in" autocomplete="nickname" />
+            <span asp-validation-for="Input.StageName" class="it-auth-err"></span>
+        </div>
+        <div class="it-auth-field">
+            <label asp-for="Input.FullName">Full name</label>
+            <input asp-for="Input.FullName" class="it-auth-in" autocomplete="name" />
+            <span asp-validation-for="Input.FullName" class="it-auth-err"></span>
+        </div>
+        <div class="it-auth-field">
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" type="email" class="it-auth-in" autocomplete="email" />
+            <span asp-validation-for="Input.Email" class="it-auth-err"></span>
+        </div>
+        <div class="it-auth-field">
+            <label asp-for="Input.College">College or department</label>
+            <select asp-for="Input.College" asp-items="Model.Colleges" class="it-auth-in" aria-controls="college-other-field" data-college-select></select>
+            <span asp-validation-for="Input.College" class="it-auth-err"></span>
+        </div>
+        <div id="college-other-field" class="it-auth-field" hidden>
+            <label asp-for="Input.CollegeOther">Specify your college or department</label>
+            <input asp-for="Input.CollegeOther" class="it-auth-in" />
+            <span asp-validation-for="Input.CollegeOther" class="it-auth-err"></span>
+        </div>
+        <div class="it-auth-field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" type="password" class="it-auth-in" autocomplete="new-password" />
+            <span asp-validation-for="Input.Password" class="it-auth-err"></span>
+        </div>
+        <div class="it-auth-field">
+            <label asp-for="Input.ConfirmPassword">Confirm password</label>
+            <input asp-for="Input.ConfirmPassword" type="password" class="it-auth-in" autocomplete="new-password" />
+            <span asp-validation-for="Input.ConfirmPassword" class="it-auth-err"></span>
+        </div>
+        <label class="it-auth-chk">
+            <input asp-for="Input.RightsConfirmed" /> I only upload original music that I own the rights to.
+        </label>
+        <span asp-validation-for="Input.RightsConfirmed" class="it-auth-err"></span>
+        <p class="it-auth-sub">New artist accounts are reviewed by an admin before you can publish.</p>
+        <button type="submit" class="it-auth-go">Create artist account</button>
+    </form>
+
+    <partial name="_ExternalLoginButtons" model="Model.ExternalLogins" />
+
+    <a class="it-auth-link" asp-page="/Account/Register">Create a listener account</a>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/college-other.js" asp-append-version="true"></script>
+}

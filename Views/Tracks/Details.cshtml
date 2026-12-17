@@ -1,0 +1,65 @@
+@using System.Security.Claims
+@model Track
+@{
+    ViewData["Title"] = Model.Title;
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isOwner = Model.UploaderId == userId;
+}
+
+<link rel="stylesheet" href="~/css/likes.css" asp-append-version="true" />
+@Html.AntiForgeryToken()
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="status">@TempData["Success"]</div>
+}
+
+<div class="it-track-detail">
+    <div class="it-track-detail-art">
+        @if (!string.IsNullOrEmpty(Model.CoverImagePath))
+        {
+            <img src="@Url.Action("Cover", "Media", new { id = Model.Id })" alt="Cover art for @Model.Title" />
+        }
+        else
+        {
+            <span class="it-art it-art-sq it-g@(Model.Id % 5)" role="img" aria-label="No cover art"></span>
+        }
+    </div>
+    <div class="it-track-detail-body">
+        <div class="it-kicker it-kicker-dark">TRACK</div>
+        <h1>@Model.Title</h1>
+        <p class="it-track-detail-artist">by @Model.Uploader?.ArtistProfile?.StageName</p>
+        <dl class="it-track-facts">
+            <div><dt>Genre</dt><dd>@(Model.Genre ?? "Not set")</dd></div>
+            <div><dt>Uploaded</dt><dd>@Model.UploadedAt.ToString("MMM d, yyyy")</dd></div>
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="it-track-detail-desc">@Model.Description</p>
+        }
+        <button type="button" class="it-pill my-3" data-play="@Model.Id"
+                data-title="@Model.Title" data-artist="@(Model.Uploader?.ArtistProfile?.StageName ?? "Unknown artist")"
+                data-college="@Model.College" data-duration="@Model.DurationSeconds" data-genre="@Model.Genre" data-has-cover="@(!string.IsNullOrEmpty(Model.CoverImagePath) ? "true" : "false")">
+            <svg class="it-icon it-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>
+            Play
+        </button>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="tt">
+                <partial name="_LikeButton" model="@(new IskolarTunes.ViewModels.LikeButtonViewModel
+                         {
+                             TrackId = Model.Id,
+                             Liked = Model.Likes.Any(l => l.UserId == userId),
+                             Count = Model.Likes.Count
+                         })" />
+            </div>
+
+            @if (isOwner)
+            {
+                <a class="it-pill it-pill-ghost" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                <a class="it-link" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            }
+            <a class="it-link" data-nav="true" asp-action="Index">Back to tracks</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,210 @@
+@using IskolarTunes.Models
+@model IskolarTunes.ViewModels.TrackFormViewModel
+@{
+    var isEdit = Model.Id > 0;
+    var pending = ViewData["DraftOnly"] is true;
+    var currentCover = isEdit && !string.IsNullOrEmpty(Model.ExistingCoverPath)
+        ? Url.Action("Cover", "Media", new { id = Model.Id }) : null;
+    var maxAudio = ViewData["MaxAudioBytes"] is long limit ? limit : 0L;
+    var maxCover = ViewData["MaxCoverBytes"] is long imageLimit ? imageLimit : 0L;
+    string SizeLabel(long bytes) => (bytes / 1048576m).ToString("0.##") + " MB";
+    var formAction = isEdit ? "Edit" : "Create";
+    var releaseTypes = (ReleaseType[])ViewData["ReleaseTypes"]!;
+    var existingDuration = TimeSpan.FromSeconds(Model.ExistingDurationSeconds);
+    var existingDurationText = $"{(int)existingDuration.TotalMinutes}:{existingDuration.Seconds:00}";
+    var otherGenreId = Model.AvailableGenres.FirstOrDefault(genre => genre.Name.Equals("Other", StringComparison.OrdinalIgnoreCase))?.Id;
+    string ReleaseTypeLabel(ReleaseType type) => type switch
+    {
+        ReleaseType.LiveAlbum => "Live album",
+        ReleaseType.SoundtrackScore => "Soundtrack / score",
+        ReleaseType.SpokenWord => "Spoken word",
+        ReleaseType.Others => "Others",
+        _ => type.ToString()
+    };
+}
+
+<form asp-controller="Studio" asp-action="@formAction" method="post" enctype="multipart/form-data" class="it-upload-form" data-upload-form>
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    @if (Model.UploadErrors.Count > 0)
+    {
+        <div class="alert alert-danger it-upload-errors" role="alert" aria-live="assertive" tabindex="-1">
+            <p>Check the details below and reselect any files you want to upload.</p>
+            <ul class="mb-0">
+                @foreach (var error in Model.UploadErrors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <section class="it-upload-card" aria-labelledby="audio-card-title">
+        <h2 id="audio-card-title">Audio file</h2>
+        <label for="AudioFile" class="it-upload-dropzone" data-dropzone>
+            <span class="it-upload-dropzone-title">@(isEdit ? "Replace saved audio" : "Drag a recording here")</span>
+            <span class="it-upload-dropzone-button">Choose file</span>
+            <input id="AudioFile" name="AudioFile" type="file" accept=".mp3,.m4a,.wav,.flac,.aac,.ogg,.oga,.opus,.aiff,.aif,.wma" data-audio-file data-max-bytes="@maxAudio" aria-describedby="recordFormats" @(isEdit ? string.Empty : "required") />
+        </label>
+        <p class="it-upload-file-meta" role="status" data-audio-meta>
+            @if (isEdit)
+            {
+                <span>@(Model.ExistingOriginalFileName ?? "Saved audio") · @Model.ExistingFileFormat · @existingDurationText</span>
+            }
+            else
+            {
+                <span>No file selected</span>
+            }
+        </p>
+        <audio controls preload="metadata" class="w-100" data-audio-preview hidden aria-label="Preview selected audio"></audio>
+        @if (isEdit && !string.IsNullOrEmpty(Model.ExistingAudioPath))
+        {
+            <audio controls preload="none" src="@Url.Action("Audio", "Media", new { id = Model.Id })" class="w-100" aria-label="Current saved audio for @Model.Title"></audio>
+        }
+        <span class="it-upload-hint" id="recordFormats">
+            MP3, M4A, WAV, FLAC, AAC, OGG, OPUS, AIFF or WMA.
+            @if (maxAudio > 0) { <span>Up to @SizeLabel(maxAudio).</span> }
+        </span>
+        <button class="records-clear" type="button" data-clear-audio hidden>Clear selected audio</button>
+    </section>
+
+    <aside class="records-proof" aria-labelledby="recordProofTitle">
+        <h2 class="records-kicker" id="recordProofTitle">Cover preview</h2>
+        <div class="records-press" aria-hidden="true">
+            <span class="records-disc"><i><img src="@currentCover" data-cover-label hidden="@(currentCover == null)" alt="" /></i></span>
+            <span class="records-jacket">
+                <svg class="ac-icon" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 17a3 3 0 1 1-3-3h3M21 15a3 3 0 1 1-3-3h3"/></svg>
+                <img src="@currentCover" data-cover-proof hidden="@(currentCover == null)" alt="" />
+            </span>
+        </div>
+        <h3 data-proof-title>@(string.IsNullOrWhiteSpace(Model.Title) ? "Untitled track" : Model.Title)</h3>
+        <p>@ViewData["ArtistStageName"]</p>
+        <div class="it-upload-field">
+            <label for="CoverImage">Cover image (optional)</label>
+            <input id="CoverImage" name="CoverImage" type="file" accept=".jpg,.jpeg,.png,.webp"
+                   data-cover-file data-max-bytes="@maxCover" aria-describedby="recordCoverHint" />
+            <span class="it-upload-hint" id="recordCoverHint">
+                JPEG, PNG or WebP.
+                @if (maxCover > 0) { <span>Up to @SizeLabel(maxCover).</span> }
+            </span>
+            <span role="status" data-cover-info>@(currentCover == null ? "No image selected" : "Saved cover")</span>
+            <button class="records-clear" type="button" data-clear-cover hidden>Clear selected cover</button>
+        </div>
+    </aside>
+
+    <section class="it-upload-card" aria-labelledby="details-card-title">
+        <h2 id="details-card-title">Track details</h2>
+        <div class="it-upload-grid">
+            <div class="it-upload-field it-upload-span">
+                <label for="Title">Track title</label>
+                <input id="Title" name="Title" value="@Model.Title" maxlength="80" required autocomplete="off" data-track-title />
+            </div>
+            <div class="it-upload-field it-upload-span">
+                <span class="it-upload-label">Visibility</span>
+                <div class="it-upload-chips" role="radiogroup" aria-label="Track visibility" aria-describedby="visibilityHint">
+                    @foreach (var choice in new[] { TrackVisibility.Public, TrackVisibility.Unlisted, TrackVisibility.Draft })
+                    {
+                        var choiceId = $"visibility-{choice.ToString().ToLowerInvariant()}";
+                        <label class="it-upload-chip" for="@choiceId">
+                            <input id="@choiceId" type="radio" name="Visibility" value="@choice" checked="@(Model.Visibility == choice)" disabled="@(pending && choice != TrackVisibility.Draft)" data-visibility />
+                            <span>@choice</span>
+                        </label>
+                    }
+                </div>
+                <span id="visibilityHint" class="it-upload-hint" data-visibility-hint></span>
+            </div>
+            <div class="it-upload-field it-upload-span">
+                <label for="FeaturedArtists">Featured artists (optional)</label>
+                <input id="FeaturedArtists" name="FeaturedArtists" value="@Model.FeaturedArtists" maxlength="80" placeholder="Separate names with commas" />
+            </div>
+            <div class="it-upload-field">
+                <label for="ReleaseType">Release type</label>
+                <select id="ReleaseType" name="ReleaseType" data-release-type>
+                    @foreach (var type in releaseTypes)
+                    {
+                        <option value="@type" selected="@(Model.ReleaseType == type)">@ReleaseTypeLabel(type)</option>
+                    }
+                </select>
+            </div>
+            <div class="it-upload-field" data-custom-release hidden>
+                <label for="CustomReleaseType">Specify release type (optional)</label>
+                <input id="CustomReleaseType" name="CustomReleaseType" value="@Model.CustomReleaseType" maxlength="40" placeholder="e.g. Split EP" />
+            </div>
+            <div class="it-upload-field it-upload-span">
+                <label for="ReleaseTitle">Release or album title</label>
+                <input id="ReleaseTitle" name="ReleaseTitle" value="@Model.ReleaseTitle" maxlength="80" required placeholder="Enter a release or album title" data-release-title />
+                <span class="it-upload-hint">Enter a new title or choose an existing release of the same type.</span>
+                <label class="it-upload-check" for="UseExistingRelease">
+                    <input id="UseExistingRelease" name="UseExistingRelease" type="checkbox" value="true" checked="@Model.UseExistingRelease" data-use-existing-release />
+                    <span>This release or album already exists</span>
+                </label>
+                <input name="UseExistingRelease" type="hidden" value="false" />
+                <select id="ExistingReleaseId" name="ExistingReleaseId" aria-label="Choose an existing release" data-existing-release @(!Model.UseExistingRelease ? "hidden disabled" : "")>
+                    <option value="">Choose an existing release</option>
+                    @foreach (var release in Model.AvailableReleases)
+                    {
+                        <option value="@release.Id" data-release-type="@release.ReleaseType" data-release-title="@release.Title" selected="@(Model.ExistingReleaseId == release.Id)">@release.Title</option>
+                    }
+                </select>
+            </div>
+            <div class="it-upload-field it-upload-span">
+                <label class="it-upload-check" for="IsExplicit">
+                    <input id="IsExplicit" name="IsExplicit" type="checkbox" value="true" checked="@Model.IsExplicit" />
+                    <span>Contains explicit lyrics</span>
+                </label>
+                <input name="IsExplicit" type="hidden" value="false" />
+            </div>
+            <div class="it-upload-field it-upload-span">
+                <label for="Description">Description (optional)</label>
+                <textarea id="Description" name="Description" rows="3" maxlength="500">@Model.Description</textarea>
+            </div>
+        </div>
+    </section>
+
+    <section class="it-upload-card" aria-labelledby="genres-card-title">
+        <div class="it-upload-card-heading">
+            <h2 id="genres-card-title">Genres</h2>
+            <span class="it-upload-count"><span data-genre-count>@Model.GenreIds.Count</span> selected</span>
+        </div>
+        <div class="records-filter" hidden>
+            <label class="visually-hidden" for="recordGenres">Find genres</label>
+            <input type="search" id="recordGenres" placeholder="Find a genre" data-find-genre />
+            <span class="it-upload-hint" role="status" data-genre-results>Pick 1 to 5 genres.</span>
+        </div>
+        <div class="it-upload-genres" aria-label="Track genres">
+            @foreach (var genre in Model.AvailableGenres)
+            {
+                var genreId = $"genre-{genre.Id}";
+                <label class="it-upload-chip" for="@genreId">
+                    <input id="@genreId" name="GenreIds" type="checkbox" value="@genre.Id" checked="@(Model.GenreIds.Contains(genre.Id))" data-genre-choice data-other-genre="@(genre.Id == otherGenreId ? "true" : "false")" />
+                    <span>@(genre.Name.Equals("Other", StringComparison.OrdinalIgnoreCase) ? "Others" : genre.Name)</span>
+                </label>
+            }
+        </div>
+        <p class="it-upload-limit" role="alert" data-genre-limit hidden>You can pick up to 5 genres.</p>
+        <div class="it-upload-field" data-custom-genre hidden>
+            <label for="CustomGenreName">Specify genre (optional)</label>
+            <input id="CustomGenreName" name="CustomGenreName" value="@Model.CustomGenreName" maxlength="40" placeholder="e.g. Kundiman" />
+            <span class="it-upload-hint">If left blank, this genre is saved as "Other".</span>
+        </div>
+    </section>
+
+    <section class="it-upload-card" aria-labelledby="rights-card-title">
+        <h2 id="rights-card-title">Rights and visibility</h2>
+        <p class="records-summary" data-release-summary></p>
+        <label class="it-upload-check" for="RightsConfirmed">
+            <input id="RightsConfirmed" name="RightsConfirmed" type="checkbox" value="true" checked="@Model.RightsConfirmed" required />
+            <span>I confirm I own or control the rights to this music, and it is not copied from anyone else.</span>
+        </label>
+        <input name="RightsConfirmed" type="hidden" value="false" />
+    </section>
+
+    <div class="it-upload-actions">
+        <button type="submit" class="it-pill" data-upload-submit>@(pending || Model.Visibility == TrackVisibility.Draft ? "Save draft" : Model.Visibility == TrackVisibility.Unlisted ? "Save as unlisted" : "Publish track")</button>
+        <span class="it-upload-progress" role="status" data-upload-progress hidden><progress></progress> Saving…</span>
+        <a class="it-pill it-pill-ghost" asp-controller="Studio" asp-action="Tracks">Cancel</a>
+    </div>
+</form>

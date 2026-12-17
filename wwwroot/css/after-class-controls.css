@@ -1,0 +1,836 @@
+/* STREET-BOLD-V4 | IskolarTunes | after-class-controls.css */
+/* After Class — listener, authentication and Studio only. */
+:root {
+    --ac-brass: linear-gradient(155deg,#fff0ae 0%,#ffdb70 38%,#eeb64d 85%,#ffcf68);
+    --ac-ink: #2a1407;
+    --ac-bevel: inset 0 1px 0 #fff9, inset 0 -1px 0 #7a461b44, 0 4px 14px #42170021;
+    --ac-glass: linear-gradient(165deg,#ffffff0d,transparent 72%),color-mix(in srgb,var(--it-sf) 84%,transparent);
+    --ac-edge: color-mix(in srgb,var(--it-tx) 19%,transparent);
+    --ac-relief: inset 0 1px 0 #fff1,0 2px 6px #0000000d;
+}
+/* Use button roles already present in each layout. Keep player rows, tabs and
+   form switches flat, and keep destructive actions distinct. */
+body :is(.it-pill,.btn,.it-studio-delete,.it-studio-text-link,.it-studio-theme,
+.it-studio-logout,.it-song-more,.it-tracks-button,.it-auth-go,.it-auth-gb,
+.it-library-create,.it-library-search-button,.it-library-cancel,.it-library-action,
+.it-collection-play,.it-collection-filter-button,.it-collection-manage,.it-collection-shuffle,
+.it-collab-primary,.it-collab-secondary,.it-sessions-secondary,.tc-button,.rw-primary,
+.ss-primary,.it-tool-row button,.it-tool-row a,.it-queue-row-tools button,.it-icon-btn,
+.it-listening button,.it-tracks-play,.it-search-play,.it-collection-track-play,.mp-play) {
+    border-radius: 999px;
+    transition: box-shadow .2s,background-color .2s,border-color .2s,filter .18s,scale .16s;
+}
+body :is(.it-pill:not(.it-pill-ghost,.it-pill-danger,.st-pill-danger),.btn-primary,.it-auth-go,
+.it-library-create,.it-library-search-button,.it-tracks-search .it-tracks-button,.it-collection-play,
+.it-collection-filter-button,.it-collab-primary,.rw-primary,.ss-primary,.tc-primary,
+.it-player-bar .it-dock-play,.it-ctl-main .it-ctl-c,.it-collection-track-play,.it-search-play,.mp-play),
+#itExpanded .it-transport [data-action="toggle"] {
+    background: var(--ac-brass);
+    color: var(--ac-ink);
+    border: 1px solid #eaaf46;
+    box-shadow: var(--ac-bevel);
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: -.01em;
+    text-decoration: none;
+}
+body :is(.it-studio-text-link,.it-studio-delete,.it-studio-logout,.it-studio-theme,
+.it-library-action,.it-tracks-actions-cell a,.it-tool-row button,.it-tool-row a,
+.it-queue-row-tools button,.it-pill-ghost,.it-library-cancel,.it-collab-secondary,
+.it-sessions-secondary,.btn-outline-secondary,.it-auth-gb,.tc-button:not(.tc-primary)),
+#itExpanded :is(button,select):not([aria-pressed=true],[aria-expanded=true]) {
+    color: var(--it-tx);
+    background: var(--ac-glass);
+    border: 1px solid var(--ac-edge);
+    box-shadow: var(--ac-relief);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+}
+body :is(.it-main,.it-studio-main,.it-track-dialog) :is(form button[type=submit]:not([class]),button[data-bulk],#itContinue) {
+    border: 1px solid var(--ac-edge);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    color: var(--it-tx);
+    background: var(--ac-glass);
+    box-shadow: var(--ac-relief);
+    font-weight: 600;
+}
+body :is(.it-main,.it-studio-main) :is(button[data-bulk=play],#itContinue) {
+    color: var(--ac-ink);
+    background: var(--ac-brass);
+    box-shadow: var(--ac-bevel);
+}
+body :is(.it-hero,.it-admin-banner,.it-collection-hero) .it-pill-ghost {
+    color: #fff6e9;
+    border-color: #fff5;
+    background: linear-gradient(#ffffff12,#ffffff04),#13060c85;
+}
+body :is(.it-library-action,.it-studio-text-link,.it-studio-delete,.it-tracks-actions-cell a) {
+    padding-inline: .8rem;
+    min-height: 44px;
+    font-size: .875rem;
+    align-items: center;
+    justify-content: center;
+}
+body .it-studio-track-info > div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+body .it-studio-text-link { display: inline-flex; }
+@media (min-width: 701px) and (max-width: 1179px) {
+    body .it-studio-track-row { flex-wrap: wrap; }
+    body .it-studio-track-actions { flex-basis: 100%; justify-content: flex-start; padding-left: 90px; }
+}
+@media (min-width: 1180px) {
+    body .it-studio-track-actions { max-width: 42%; justify-content: flex-end; }
+}
+body .it-studio-track-actions,body .it-studio-preview-actions { flex-wrap: wrap; }
+body :is(.it-tracks-actions-cell .it-tracks-button-danger,.it-studio-delete,.it-library-action-danger,.btn-outline-danger) {
+    background: color-mix(in srgb,#c43845 8%,var(--it-sf));
+    border-color: color-mix(in srgb,#c43845 45%,var(--it-ln));
+    color: #a02033;
+}
+[data-bs-theme=dark] body :is(.it-tracks-actions-cell .it-tracks-button-danger,.it-studio-delete,.it-library-action-danger,.btn-outline-danger) {
+    color: #ffb5bc;
+}
+body :is(button[data-bulk],.it-tool-row button,.it-library-filter,.it-chip,.it-song-more,.it-tracks-play,.it-icon-btn,.it-auth-gb,.it-pill,.btn,.it-library-action,.it-studio-text-link,.it-studio-delete,.it-library-create,.it-library-search-button,.it-tracks-button,.it-collection-play,.it-auth-go,.it-collab-primary,.it-collab-secondary,.it-sessions-secondary,.rw-primary,.ss-primary,.tc-button,.it-queue-row-tools button,.it-listening button):not(:disabled,[aria-disabled=true]):active {
+    scale: .96;
+    filter: brightness(.94);
+}
+@media (hover:hover) {
+    body :is(button[data-bulk],.it-pill,.btn,.it-tracks-button,.it-library-create,.it-library-action,.it-library-search-button,.it-auth-go,.it-auth-gb,.it-collection-play,.it-studio-text-link,.it-studio-delete,.it-tool-row button,.it-tool-row a,.it-collab-primary,.it-collab-secondary,.tc-button,.it-queue-row-tools button,.it-icon-btn,.it-listening button):not(:disabled,[aria-disabled=true]):hover {
+        filter: brightness(1.08);
+        box-shadow: inset 0 1px 0 #fff3,0 0 0 1px color-mix(in srgb,var(--it-ac) 40%,transparent),0 5px 17px #0002;
+    }
+}
+body :is(button,.it-pill,.btn):disabled { cursor: not-allowed; opacity: .52; filter: saturate(.45); box-shadow: none; }
+body :is(button,a,input,select,summary):focus-visible { outline: 3px solid var(--it-ac); outline-offset: 3px; }
+body .it-song-tile .it-song-more { background: #130910db; border-color: #fff5; color: #fff; }
+body .it-tool-row [aria-pressed=true] { color: var(--it-ac); border-color: currentColor; }
+body .it-hero .it-pill:focus-visible { outline-color: #fff; }
+.ac-icon {
+    width: 21px; height: 21px;
+    stroke: currentColor; stroke-width: 1.85;
+    stroke-linecap: round; stroke-linejoin: round;
+    fill: none; flex: none; pointer-events: none;
+}
+.ac-icon.ac-more { stroke-width: 3.6; }
+[data-ac-repeat] { position: relative; }
+[data-ac-repeat][data-repeat-mode=one]::after {
+    content: "1"; position: absolute; inset: 50% auto auto 50%;
+    transform: translate(-50%,-50%); font: 700 10px/1 var(--it-font-body);
+}
+.it-player-bar #itRepeat { display: inline-flex; align-items: center; justify-content: center; }
+.ac-dock-art {
+    width: 50px; height: 50px; border: 0; padding: 0;
+    margin-right: 6px; border-radius: 9px; overflow: hidden;
+    box-shadow: 0 0 0 1px #fff2,0 3px 10px #0003;
+}
+.ac-dock-art img { width: 100%; height: 100%; object-fit: cover; }
+[data-sleeve] { --ac-photo: url("../images/after-class/sleeves.webp"); --ac-crop: 1% 1% / 204% 204%; }
+[data-sleeve="1"] { --ac-crop: 99% 1% / 204% 204%; }
+[data-sleeve="2"] { --ac-crop: 1% 99% / 204% 204%; }
+[data-sleeve="3"] { --ac-crop: 99% 99% / 204% 204%; }
+[data-sleeve="4"] { --ac-photo: url("../images/after-class/tower.webp"); --ac-crop: center / cover; }
+.ac-dock-art, .it-queue-button .it-queue-art[data-sleeve], #itArtwork #itFullCover span {
+    background: var(--ac-photo) var(--ac-crop) no-repeat #4a1520;
+}
+/* Full-screen listening room */
+#itExpanded {
+    background: var(--it-bg);
+    overscroll-behavior: contain;
+    padding: max(18px,env(safe-area-inset-top)) clamp(16px,5vw,88px) max(28px,env(safe-area-inset-bottom));
+}
+#itExpanded::before {
+    inset: 50% auto auto 50%; width: 30vw; height: 30dvh; transform: translate(-50%, -50%) scale(4);
+    background: var(--ac-photo) var(--ac-crop) no-repeat;
+    opacity: .37;
+    filter: blur(14px) saturate(1.35);
+}
+#itExpanded[style*="--it-sleeve"]::before { background: var(--it-sleeve) center / cover; }
+#itExpanded::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(110deg,transparent 12%,color-mix(in srgb,var(--it-bg) 62%,transparent) 64%,var(--it-bg));
+}
+#itExpanded .it-listening {
+    width: min(100%,1230px);
+    min-height: calc(100dvh - 64px);
+    grid-template-rows: auto 1fr;
+    gap: 24px clamp(32px,6vw,96px);
+}
+#itExpanded .it-listening > header {
+    display: grid;
+    grid-template-columns: 1fr minmax(0,1fr) 1fr;
+    padding-bottom: 16px; border-bottom: 1px solid var(--ac-edge);
+}
+#itExpanded [data-collapse-player] { justify-self: start; }
+#itExpanded header nav { display: flex; gap: 8px; justify-self: end; }
+#itExpanded .it-flight-label { color: var(--it-ac); font-weight: 650; letter-spacing: .24em; }
+#itSource { font-size: .9rem; margin-top: 4px; }
+#itExpanded button:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+#itExpanded button { border-radius: 999px; font-size: .9rem; }
+#itExpanded button:is([aria-pressed=true],[aria-expanded=true]) {
+    color: var(--it-ac); background: color-mix(in srgb,var(--it-ac) 13%,var(--it-bg));
+    border: 1px solid color-mix(in srgb,var(--it-ac) 42%,transparent);
+}
+#itExpanded :is(.ac-stage,.it-listen-controls) { min-width: 0; }
+#itArtwork { width: min(100%,55dvh,515px); }
+#itArtwork :is(#itFullCover,#itSpectrum) {
+    border: 0; border-radius: 5%; position: relative;
+    box-shadow: 0 36px 58px -16px #09010ab3,0 4px 12px #13051138,0 0 0 1px #fff2;
+}
+#itArtwork #itFullCover { grid-template: minmax(0,1fr) / minmax(0,1fr); }
+#itArtwork #itFullCover img:not([hidden]) + span { display: none; }
+#itArtwork #itFullCover span { display: block; width: 100%; height: 100%; font-size: 0; }
+#itArtwork #itFullCover [hidden] { display: none; }
+#itArtwork[data-style=vinyl] #itFullCover {
+    border-radius: 50%;
+    background: conic-gradient(from 20deg,#ffffff05,#ffffff30 12%,transparent 22% 48%,#ffffff25 62%,transparent 74%),
+        repeating-radial-gradient(#111013 0 1.4px,#27232b 1.6px 2.2px,#0b090b 2.5px 3.5px);
+    border: 5px solid #141116;
+}
+#itArtwork[data-style=vinyl] #itFullCover :is(img,span) {
+    width: 47%; height: 47%; border-radius: 50%; box-shadow: 0 0 0 6px #0b090b;
+}
+#itArtwork[data-style=vinyl] #itFullCover::after {
+    position: absolute; content: ""; width: 3%; aspect-ratio: 1;
+    border-radius: 50%; background: #190d11; box-shadow: 0 0 0 2px #fff7;
+}
+#itExpanded .it-sleeve-block .it-tool-row {
+    isolation: isolate; gap: 3px; width: fit-content; max-width: 100%;
+    margin: 30px auto 0; padding: 4px; border-radius: 28px;
+    background: color-mix(in srgb,var(--it-bg) 68%,transparent);
+    border: 1px solid var(--ac-edge);
+}
+#itExpanded button[data-art]:not([aria-pressed=true]) { background: transparent; border-color: transparent; box-shadow: none; }
+#itExpanded button[data-art][aria-pressed=true] { background: var(--it-tx); color: var(--it-bg); }
+#itFullTitle {
+    font: italic 600 clamp(2.4rem,4.9vw,5.1rem)/1.15 var(--ac-serif);
+    letter-spacing: -.05em; margin: 0 0 .2em; text-wrap: balance;
+}
+#itFullArtist { font-size: clamp(1.1rem,1.65vw,1.5rem); font-weight: 550; }
+.it-track-credit { align-items: baseline; }
+.it-track-credit a { text-decoration: none; }
+.it-track-credit a:hover { color: var(--it-ac); text-decoration: underline; }
+#itFullAlbum:not([hidden])::before { content: "· "; }
+#itTechnical, .it-time-pair, .it-sound, #itFullStatus { color: var(--it-mu); font-size: .86rem; }
+#itTechnical { display: block; margin: 6px 0 24px; overflow-wrap: anywhere; }
+#itFullStatus:empty { display: none; }
+#itFullSeek {
+    appearance: none; margin: 0; cursor: pointer;
+    background: linear-gradient(90deg,var(--it-ac) var(--p,0%),var(--ac-edge) var(--p,0%)) center / 100% 5px no-repeat;
+}
+#itFullSeek::-webkit-slider-thumb { appearance: none; border-radius: 50%; background: var(--it-ac); width: 15px; height: 15px; box-shadow: 0 0 0 5px #e9b44120; }
+#itFullSeek::-moz-range-thumb { border: 0; border-radius: 50%; background: var(--it-ac); width: 15px; height: 15px; }
+#itExpanded .it-transport { max-width: 450px; margin: 10px auto 22px; }
+#itExpanded .it-transport button { width: 50px; height: 50px; padding: 0; }
+#itExpanded .it-transport button:not([aria-pressed=true],[data-action=toggle]) { background: transparent; box-shadow: none; border-color: transparent; }
+#itExpanded .it-transport [data-action=toggle] { width: 78px; height: 78px; }
+#itExpanded .it-transport :is([data-action=prev],[data-action=next]) svg { width: 29px; height: 29px; }
+#itExpanded .it-transport [data-action=toggle] svg { width: 36px; height: 36px; }
+body.it-is-playing .ac-play, body:not(.it-is-playing) .ac-pause { display: none; }
+#itExpanded [data-action=like][aria-pressed=true] svg { fill: currentColor; }
+#itExpanded .it-sound { border-top: 0; padding: 6px 0 14px; gap: 15px; }
+#itExpanded .it-listen-controls summary { border-top: 1px solid var(--ac-edge); font-size: .9rem; }
+#itLyrics:not([open]), #itLyrics[open]+.it-sleeve-block { display: none; }
+#itLyrics .it-tool-row { font-size: .86rem; }
+#itLyrics .it-lines { max-height: 48dvh; scrollbar-width: thin; mask-image: linear-gradient(transparent,#000 6% 94%,transparent); padding: 2rem 0; }
+#itExpanded #itLyrics .it-lines :is(button,p) {
+    border-radius: 12px;
+    display: block; text-align: left; background: transparent; box-shadow: none;
+    border: 0; color: var(--it-mu); font: 650 clamp(1.12rem,1.8vw,1.65rem)/1.4 var(--it-font-body);
+    letter-spacing: -.03em; white-space: normal; overflow-wrap: anywhere; padding: .5em;
+}
+#itExpanded #itLyrics.it-sing .it-lines button { font-size: clamp(1.35rem,2.5vw,2.2rem); }
+#itExpanded #itLyrics .it-lines button[aria-current] { color: var(--it-ac); background: color-mix(in srgb,var(--it-ac) 10%,transparent); border-radius: 12px; }
+#itExpanded #itLyrics .it-lines button:hover { color: var(--it-tx); }
+
+/* The dock and navigation measure their own content. Use their actual heights
+   for the footer, notices and keyboard scroll clearance, never as sizing inputs. */
+body.it-has-player { --it-dock-h: var(--ac-dock-height, 100px); }
+html:has(.it-bottom-nav) {
+    scroll-padding-bottom: calc(var(--ac-dock-height, 0px) + var(--ac-nav-height, 0px) + 12px);
+}
+body .it-player-bar { height: auto; min-height: 76px; padding-block: 8px; }
+.it-player-bar button.it-dock-text { overflow: hidden; }
+.it-player-bar .it-dock-text:focus-visible { outline-offset: 0; }
+.it-player-bar .it-dock-text span { line-height: 1.24; }
+.it-player-bar .it-dock-seek { min-width: calc(6em + 74px); line-height: 1.2; }
+.it-player-bar .it-dock-seek .it-seek {
+    box-sizing: content-box;
+    height: 5px;
+    padding: 12px 0;
+    background-clip: content-box;
+    outline-offset: 0;
+}
+@media (min-width: 768px) and (max-width: 959.98px) {
+    .it-player-bar .ac-dock-art { display: none; }
+    body .it-player-bar { gap: 3px; padding-inline: 12px; }
+    .it-player-bar .it-dock-seek { margin: 0; }
+}
+@media (max-width: 767.98px) {
+    body .it-player-bar {
+        grid-template-rows: auto auto;
+        row-gap: 3px;
+        padding-block: 8px 4px;
+    }
+    .it-player-bar .it-dock-seek { min-width: 0; gap: 6px; }
+    .it-player-bar .it-dock-seek span { min-width: 0; }
+}
+
+/* Rotation Desk. Keep playback, selection and disclosure on a single line.
+   The row below is reserved for the open track's editing tools. */
+#itPlayerPanel {
+    width: min(420px,100%);
+    border-left: 1px solid var(--ac-edge);
+    background: radial-gradient(ellipse at top right,var(--ac-haze),transparent 55%),var(--it-bg);
+    box-shadow: none;
+    overflow-wrap: anywhere;
+    container: player-panel / inline-size;
+}
+body.it-panel-open #itPlayerPanel { box-shadow: -18px 0 60px #07010544; }
+#itPlayerPanel .it-player-panel-header { border: 0; padding: 14px 18px 6px; }
+#itPlayerPanel h2 { font: italic 600 1.85rem/1.2 var(--ac-serif); text-transform: none; letter-spacing: -.04em; }
+#itPlayerPanel .it-player-panel-content { padding: 16px; overscroll-behavior: contain; }
+#itPlayerPanel .it-player-panel-tab.active { border-color: var(--it-ac); color: var(--it-ac); }
+#itPlayerPanel .it-player-panel-tab { min-width: 0; }
+#itQueueFilter {
+    border: 1px solid var(--ac-field-edge, var(--it-mu));
+    border-radius: 24px;
+    padding-inline: 16px;
+    min-height: 44px;
+    background: var(--ac-inset, var(--it-bg));
+    color: var(--it-tx);
+}
+#itQueueFilter::placeholder { color: var(--it-mu); }
+#itPlayerPanel :focus-visible { outline: 2px solid var(--it-ac); outline-offset: 2px; }
+#itPlayerPanel .it-player-panel-tab:focus-visible { outline-offset: -3px; }
+.ac-queue-summary { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+#itQueuedTime { flex: 1; color: var(--it-mu); font-variant-numeric: tabular-nums; }
+#itQueueCount { font-size: .875rem; font-weight: 600; color: var(--it-ac); margin: 6px 0 0; }
+#itQueueCount:empty, .ac-queue-summary button:disabled { display: none; }
+#itPlayerPanel .it-tool-row { gap: 6px; margin: 8px 0; }
+#itPlayerPanel .it-tool-row button, #itPlayerPanel .it-queue-row-tools button {
+    font-size: .84rem;
+    min-height: 44px;
+    padding: 6px 12px;
+    line-height: 1.25;
+    max-width: 100%;
+}
+#itPlayerPanel [data-queue-op=next]:enabled {
+    color: var(--ac-ink);
+    background: var(--ac-brass);
+    box-shadow: var(--ac-bevel);
+}
+#itPlayerPanel [data-queue-op=undo], #itPlayerPanel [data-queue-op=deselect],
+#itPlayerPanel [data-queue-control=tools], #itQueueManage summary {
+    width: fit-content;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 4px;
+    border: 0;
+    background: none;
+    color: var(--it-ac);
+    box-shadow: none;
+    font: 600 .875rem/1.4 var(--it-font-body);
+}
+#itQueueManage summary:hover, #itPlayerPanel [data-queue-op=undo]:hover { text-decoration: underline; }
+#itPlayerPanel .it-queue-item:not([hidden]) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0,1fr) 44px 44px;
+    border: 0;
+    border-top: 1px solid var(--it-ln);
+    padding: 4px 0;
+}
+#itPlayerPanel .it-queue-item.is-current {
+    background: linear-gradient(90deg,var(--ac-tint, var(--it-hl)),transparent);
+    box-shadow: inset 3px 0 var(--it-ac);
+}
+#itPlayerPanel .it-queue-button { gap: 10px; min-width: 0; padding: 9px 0 9px 8px; }
+#itPlayerPanel .it-queue-art { width: 46px; height: 46px; box-shadow: 0 0 0 1px var(--ac-edge); }
+#itPlayerPanel .it-queue-title, #itPlayerPanel .it-queue-artist {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+#itPlayerPanel .it-queue-artist { font-size: .875rem; }
+#itPlayerPanel .it-queue-add-button { min-width: 44px; min-height: 44px; }
+#itPlayerPanel .it-queue-add h3 { font: 650 1rem/1.3 var(--it-font-body); text-transform: none; }
+#itPlayerPanel .it-queue-add-list { padding: 4px; }
+.ac-queue-position { display: block; margin-top: 4px; font: 600 .75rem/1.3 var(--it-font-body); color: var(--it-mu); }
+.is-current .ac-queue-position { color: var(--it-ac); }
+.ac-queue-check { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.ac-queue-check input { width: 20px; height: 20px; cursor: pointer; accent-color: var(--it-ac); }
+#itPlayerPanel [data-queue-control=tools] { font-size: 16px; letter-spacing: 1px; color: var(--it-mu); border-radius: 50%; }
+#itPlayerPanel [data-queue-control=tools]:hover, #itPlayerPanel [data-queue-control=tools][aria-expanded=true] {
+    color: var(--it-ac);
+    background: var(--it-hl);
+}
+#itPlayerPanel .it-queue-row-tools { grid-column: 1/-1; gap: 6px; padding: 0 6px 8px; }
+#itPlayerPanel .it-queue-row-tools [data-queue-control=up],
+#itPlayerPanel .it-queue-row-tools [data-queue-control=down] { font-size: 1.1rem; }
+#itPlayerPanel .it-queue-row-tools [data-queue-control=remove],
+#itPlayerPanel .it-tool-row [data-queue-op=remove], #itPlayerPanel .it-tool-row [data-queue-op=clear] {
+    color: var(--ac-danger);
+    background: var(--it-sf);
+    box-shadow: none;
+}
+#itPlayerPanel .it-np-title { text-transform: none; letter-spacing: -.025em; }
+@container player-panel (max-width: 16rem) {
+    #itPlayerPanel .it-queue-item:not([hidden]) { grid-template-columns: 1fr 44px; }
+    #itPlayerPanel .it-queue-button { grid-column: 1 / -1; }
+    #itPlayerPanel .ac-queue-check { justify-self: end; width: 44px; }
+    #itPlayerPanel .it-queue-row-tools { grid-column: 1 / -1; }
+}
+@media (max-height: 430px) {
+    #itPlayerPanel { overflow-y: auto; overscroll-behavior: contain; }
+    #itPlayerPanel .it-player-panel-content { overflow: visible; flex: none; }
+}
+@keyframes ac-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion:no-preference) {
+    #itExpanded[open] .it-listening, #itLyrics[open] .it-lines { animation: ac-arrive .32s cubic-bezier(.19,1,.22,1); }
+    #itLyrics .it-lines { scroll-behavior: smooth; }
+}
+@media (max-width: 980px) {
+    #itExpanded header button span { display: none; }
+    #itExpanded .it-listening { column-gap: 28px; }
+    #itExpanded button[data-art] { padding-inline: 7px; }
+}
+@media (max-width: 800px) {
+    #itExpanded { padding-top: max(10px,env(safe-area-inset-top)); }
+    #itExpanded .it-listening {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto auto 1fr;
+        gap: 16px; align-items: start;
+    }
+    #itExpanded .it-listening > header { grid-template-columns: 44px minmax(0,1fr) auto; padding-bottom: 10px; }
+    #itExpanded header nav { gap: 4px; }
+    #itExpanded .it-flight-label { font-size: .67rem; letter-spacing: .12em; }
+    #itSource { font-size: .8rem; margin-top: 1px; }
+    #itArtwork { width: min(65vw,32dvh,340px); }
+    #itExpanded .it-sleeve-block .it-tool-row { margin-top: 16px; padding: 2px; gap: 0; }
+    #itExpanded .it-listen-controls { margin: 0 auto; }
+    #itFullTitle { font-size: clamp(2rem,8.7vw,3rem); margin-bottom: 4px; }
+    #itTechnical { margin: 3px 0 8px; font-size: .77rem; }
+    #itExpanded .it-transport { margin: 6px auto 12px; }
+    #itExpanded .it-transport button { width: 44px; height: 44px; }
+    #itExpanded .it-transport [data-action=toggle] { width: 64px; height: 64px; }
+    #itExpanded button { font-size: .82rem; gap: 3px; }
+    #itExpanded button[data-art] { padding-inline: 6px; }
+    #itExpanded .it-sound { margin-top: 8px; }
+    #itLyrics .it-lines { max-height: 30dvh; }
+    #itLyrics .it-tool-row { font-size: .8rem; margin: 0 auto; }
+}
+@media (max-width: 767.98px) {
+    .it-player-bar .ac-dock-art,.it-player-bar #itRepeat { display: none; }
+    body .it-tracks-actions-cell a,body .it-library-action { padding-inline: 6px; font-size: .8rem; }
+    body .it-tracks-actions-cell { gap: 5px; }
+}
+@media (max-width: 370px) {
+    #itExpanded { padding-inline: 12px; }
+    #itExpanded button[data-art] { font-size: .765rem; padding-inline: 4px; }
+    #itExpanded [data-skip] svg { width: 16px; }
+    #itExpanded .it-listen-controls > .it-tool-row button { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body :is(button,a,.it-player-panel) { transition: none !important; scale: none !important; }
+}
+@media (forced-colors: active) {
+    #itExpanded button,body .it-pill { border: 1px solid ButtonText; }
+    #itExpanded #itLyrics .it-lines button[aria-current] { outline: 2px solid Highlight; }
+    #itFullSeek { appearance: auto; }
+}
+html[data-it-spin="0"] #itArtwork[data-style=vinyl] #itFullCover { animation: none; }
+
+/* Street Bold button colors and interaction states */
+:root {
+    --sb-fill: #800d2f;
+    --sb-stripe: #a21b39;
+    --sb-ink: #fff4de;
+    --sb-shadow: #220d1d;
+    --sb-hover: #ad2145;
+    --sb-down: #530b23;
+    --sb-muted: #d5c6b2;
+    --sb-muted-ink: #543947;
+    --sb-soft: #fffcf8;
+    --sb-soft-stripe: #f4e6e6;
+    --sb-soft-selected: #f7e9e6;
+    --sb-soft-ink: #800d2f;
+    --sb-soft-edge: #cca9a5;
+    --sb-soft-shadow: #62233a;
+    --sb-soft-hover: #f3e1de;
+    --sb-soft-down: #ddc6c0;
+}
+:root[data-bs-theme=dark] {
+    --sb-fill: #ffbf35;
+    --sb-stripe: #f4ad18;
+    --sb-ink: #280d1b;
+    --sb-shadow: #821039;
+    --sb-hover: #ffe694;
+    --sb-down: #e99c10;
+    --sb-muted: #644f5f;
+    --sb-muted-ink: #e1cedc;
+    --sb-soft: #38212e;
+    --sb-soft-stripe: #4a343f;
+    --sb-soft-selected: #4a2236;
+    --sb-soft-ink: #fff6e9;
+    --sb-soft-edge: #6f3d51;
+    --sb-soft-shadow: #74102d;
+    --sb-soft-hover: #51223a;
+    --sb-soft-down: #26111e;
+}
+/* These backdrops stay dark when the page switches to light mode. */
+:root[data-bs-theme=light] :is(.it-hero, .it-journey, .it-collection-hero,
+    .it-admin-banner, .press-hero, .records-hero, #itExpanded) {
+    --sb-edge: #d36b80;
+    --sb-selected: #ffce6b;
+    --sb-soft: #381525;
+    --sb-soft-stripe: #4a2936;
+    --sb-soft-selected: #55162f;
+    --sb-soft-ink: #fff4de;
+    --sb-soft-edge: #b57e8b;
+    --sb-soft-shadow: #1b0615;
+    --sb-soft-hover: #611735;
+    --sb-soft-down: #240d1b;
+}
+
+/* Only the controls in the final rule use these properties. Each button
+   gets fresh values, including the inner spans in the player and uploader. */
+@media not (forced-colors: active) {
+    :where(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue) {
+        --sb-btn-face: var(--sb-fill);
+        --sb-btn-slice: var(--sb-stripe);
+        --sb-btn-ink: var(--sb-ink);
+        --sb-btn-edge: var(--sb-edge, transparent);
+        --sb-btn-under: var(--sb-shadow);
+        --sb-btn-over: var(--sb-hover);
+        --sb-btn-down: var(--sb-down);
+        --sb-btn-offset: 3px;
+        --sb-btn-cut: 80%;
+        --sb-btn-image: linear-gradient(115deg, transparent calc(var(--sb-btn-cut) - .4px),
+            var(--sb-btn-slice) calc(var(--sb-btn-cut) + .4px));
+        --sb-btn-shadow: var(--sb-btn-offset) var(--sb-btn-offset) 0 var(--sb-btn-under);
+        --sb-btn-shift: none;
+        --sb-btn-duration: .095s;
+    }
+
+    :is(.it-ctl-c, .ac-cue, .it-dock-play, .it-transport button, .it-tracks-play,
+        .it-collection-track-play, .edition-play, .press-listen, .mp-play) {
+        --sb-btn-cut: 69%;
+    }
+
+    /* Secondary actions keep a quieter fill. */
+    :is(.it-pill-ghost, .it-icon-btn:not(.it-dock-play), .it-auth-gb, .it-auth-toggle,
+        .btn-outline-primary, .btn-outline-secondary, .it-studio-theme, .it-studio-logout,
+        .it-tracks-button-quiet, .it-song-more, .it-library-cancel, .it-collection-manage,
+        .it-collection-shuffle, .press-save, .press-follow, .edition-save,
+        .vault-actions > :not(.vault-gold), [data-bulk]:not([data-bulk=play]),
+        .it-collab-secondary, .it-sessions-secondary, .tc-button:not(.tc-primary),
+        [data-sync]:not([data-sync=join], [data-sync=host], [data-sync=continue]),
+        .it-ctl:not(.it-ctl-main) > .it-ctl-c, .au-route-row > button,
+        .it-transport button:not([data-action=toggle]), .hf-aux .it-tool-row > button) {
+        --sb-btn-face: var(--sb-soft);
+        --sb-btn-slice: var(--sb-soft-stripe);
+        --sb-btn-ink: var(--sb-soft-ink);
+        --sb-btn-edge: var(--sb-soft-edge);
+        --sb-btn-under: var(--sb-soft-shadow);
+        --sb-btn-over: var(--sb-soft-hover);
+        --sb-btn-down: var(--sb-soft-down);
+        --sb-btn-offset: 2px;
+        --sb-btn-cut: 78%;
+    }
+
+    :is(a, button, .it-ctl-c):is(.on, [aria-pressed=true], [aria-expanded=true],
+        .it-ctl:is(.on, [aria-pressed=true]) > .it-ctl-c) {
+        --sb-soft: var(--sb-soft-selected);
+        --sb-soft-edge: var(--sb-selected, var(--sb-fill));
+        --sb-soft-ink: var(--sb-selected, var(--sb-fill));
+    }
+
+    /* Pointer and keyboard states work even when a touch screen is present. */
+    :root body :is(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue):is(
+        :hover, :focus-visible, .it-ctl:is(:hover, :focus-visible) > .it-ctl-c,
+        .it-upload-dropzone:is(:hover, :focus-within) > .it-upload-dropzone-button,
+        .it-shelf:is(:hover, :focus-visible) > .ac-cue) {
+        --sb-btn-face: var(--sb-btn-over);
+        --sb-btn-image: none;
+    }
+    :root body :is(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue):is(
+        :active, .it-ctl:active > .it-ctl-c,
+        .it-upload-dropzone:active > .it-upload-dropzone-button,
+        .it-shelf:active > .ac-cue) {
+        --sb-btn-face: var(--sb-btn-down);
+        --sb-btn-image: none;
+        --sb-btn-shadow: none;
+        --sb-btn-shift: var(--sb-btn-offset) var(--sb-btn-offset);
+    }
+    :root body :is(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue):is(
+        :disabled, [aria-disabled=true], .disabled,
+        .it-ctl:is(:disabled, [aria-disabled=true]) > .it-ctl-c,
+        .it-shelf:is(:disabled, [aria-disabled=true]) > .ac-cue) {
+        --sb-btn-face: var(--sb-muted);
+        --sb-btn-ink: var(--sb-muted-ink);
+        --sb-btn-edge: transparent;
+        --sb-btn-image: none;
+        --sb-btn-shadow: none;
+        --sb-btn-shift: none;
+    }
+
+    /* The app loads several page themes after this file. Keep the solid
+       color independent of the diagonal detail and override their gloss. */
+    :root body :is(
+        .it-pill, .it-icon-btn, .it-auth-go, .it-auth-gb, .it-auth-toggle,
+        .btn-primary, .btn-outline-primary, .btn-outline-secondary,
+        .it-studio-theme, .it-studio-logout, .it-upload-dropzone-button,
+        .it-tracks-button, .it-tracks-play, .it-search-play, .it-song-more,
+        .it-library-create, .it-library-search-button, .it-library-cancel,
+        .vault-gold, .vault-actions > :is(button, a), button[data-bulk],
+        .it-collection-play, .it-collection-track-play, .it-collection-shuffle,
+        .it-collection-filter-button, .it-collection-manage,
+        .press-primary, .press-follow, .press-save, .press-listen, .edition-play, .edition-save,
+        .it-collab-primary, .it-collab-secondary, .it-sessions button, .tc-button,
+        .rw-primary, .ss-primary, .mp-play, button[data-save-mix], button[data-sync],
+        .it-ctl > .it-ctl-c, #iskoExpress .au-route-row > button[data-action],
+        #itExpanded .it-transport > button[data-action], #itExpanded .hf-aux .it-tool-row > button,
+        .it-shelf > .ac-cue, .it-history-filter button[type=submit],
+        .it-notification-follow [data-notification-action=followback], #itPlayerPanel [data-queue-op=next],
+        #itContinue, #sigRecovery [data-retry]
+    ):not(.it-pill-danger, .st-pill-danger, .it-tracks-button-danger, .ac-remove) {
+        background-color: var(--sb-btn-face, var(--sb-fill)) !important;
+        background-image: var(--sb-btn-image, none) !important;
+        background-origin: border-box;
+        background-clip: border-box;
+        background-size: 100% 100%;
+        background-position: center;
+        color: var(--sb-btn-ink, var(--sb-ink)) !important;
+        border-color: var(--sb-btn-edge, transparent) !important;
+        box-shadow: var(--sb-btn-shadow, none) !important;
+        text-shadow: none;
+        filter: none;
+        scale: none;
+        transform: none;
+        translate: var(--sb-btn-shift, none);
+        transition: box-shadow var(--sb-btn-duration) ease-out, translate var(--sb-btn-duration) ease-out;
+    }
+
+    :root body :is(
+        .it-pill, .it-icon-btn, .it-auth-go, .it-auth-gb, .it-auth-toggle,
+        .btn-primary, .btn-outline-primary, .btn-outline-secondary,
+        .it-studio-theme, .it-studio-logout, .it-upload-dropzone-button,
+        .it-tracks-button, .it-tracks-play, .it-search-play, .it-song-more,
+        .it-library-create, .it-library-search-button, .it-library-cancel,
+        .vault-gold, .vault-actions > :is(button, a), button[data-bulk],
+        .it-collection-play, .it-collection-track-play, .it-collection-shuffle,
+        .it-collection-filter-button, .it-collection-manage,
+        .press-primary, .press-follow, .press-save, .press-listen, .edition-play, .edition-save,
+        .it-collab-primary, .it-collab-secondary, .it-sessions button, .tc-button,
+        .rw-primary, .ss-primary, .mp-play, button[data-save-mix], button[data-sync],
+        .it-ctl > .it-ctl-c, #iskoExpress .au-route-row > button[data-action],
+        #itExpanded .it-transport > button[data-action], #itExpanded .hf-aux .it-tool-row > button,
+        .it-shelf > .ac-cue, .it-history-filter button[type=submit],
+        .it-notification-follow [data-notification-action=followback], #itPlayerPanel [data-queue-op=next],
+        #itContinue, #sigRecovery [data-retry]
+    ):not(.it-pill-danger, .st-pill-danger, .it-tracks-button-danger, .ac-remove):is(:disabled, [aria-disabled=true], .disabled,
+        .it-ctl:is(:disabled, [aria-disabled=true]) > .it-ctl-c,
+        .it-shelf:is(:disabled, [aria-disabled=true]) > .ac-cue) {
+        opacity: 1;
+        cursor: not-allowed;
+    }
+    :root body .it-journey .it-ctl:is(:active, :disabled, [aria-disabled=true]) {
+        opacity: 1;
+        filter: none;
+        scale: none;
+    }
+}
+@media (min-width: 768px) {
+    :root .it-ctl-main > .it-ctl-c { --sb-btn-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root body :is(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue) {
+        --sb-btn-duration: 0s;
+        --sb-btn-shift: none !important;
+    }
+}
+:root[data-it-rmot] body :is(a, button, input, .it-ctl-c, .it-upload-dropzone-button, .ac-cue) {
+    --sb-btn-duration: 0s;
+    --sb-btn-shift: none !important;
+}
+
+/* Street Bold • shared controls. Keep their geometry, native input behavior,
+   and selected states. Only action buttons use the raised diagonal finish. */
+@media not (forced-colors: active) {
+    :root body :is(.it-header-persistent, .it-bottom-nav, .it-feature-drawer,
+        .it-player-bar, #itPlayerPanel, .st-frame, .it-notification-panel, .it-studio-nav,
+        .it-account-nav, .it-search-filters, .it-chips, .it-auth-tabs, .it-upload-chips) {
+        --it-ac: var(--sb-fill);
+        --it-pb: var(--sb-fill);
+        --it-pt: var(--sb-ink);
+    }
+
+    /* Filters, language, EQ presets, privacy pairs, library and player selectors. */
+    :root body :is(.it-chip, .it-library-filter, .it-search-filter, .vault-cat, .it-auth-tab,
+        .st-chip, .st-vbtn, .it-upload-chip, .it-notification-tabs a, .au-order button,
+        #itExpanded .hf-switch [data-room-choice], #itExpanded .it-sleeve-block button[data-art]) {
+        background: var(--sb-soft);
+        color: var(--sb-soft-ink);
+        border-color: var(--sb-soft-edge);
+        box-shadow: none;
+        text-shadow: none;
+        filter: none;
+        scale: none;
+    }
+
+    :root body :is(.it-chip, .it-library-filter, .it-search-filter, .vault-cat, .it-auth-tab,
+        .st-chip, .st-vbtn, .it-upload-chip, .it-notification-tabs a, .au-order button,
+        #itExpanded .hf-switch [data-room-choice], #itExpanded .it-sleeve-block button[data-art]):where(
+            :hover, :focus-visible):not(:where(:disabled, [aria-disabled=true])) {
+        background: var(--sb-soft-hover);
+        color: var(--sb-soft-ink);
+        border-color: var(--sb-fill);
+    }
+
+    :root body :is(.it-chip, .it-library-filter, .it-search-filter, .vault-cat, .it-auth-tab,
+        .st-chip, .st-vbtn, .it-upload-chip, .it-notification-tabs a, .au-order button,
+        #itExpanded .hf-switch [data-room-choice], #itExpanded .it-sleeve-block button[data-art]):is(
+            .on, .active, [aria-current=page], [aria-current=true], [aria-pressed=true], [aria-checked=true],
+            .it-upload-chip:has(input:checked)) {
+        background: var(--sb-fill);
+        color: var(--sb-ink);
+        border-color: var(--sb-fill);
+        box-shadow: none;
+        text-shadow: none;
+        filter: none;
+    }
+
+    :root body .st-vis { border-color: var(--sb-soft-edge); }
+    :root body .st-vis .st-vbtn:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -4px;
+    }
+
+    /* The knob moves using the original switch CSS. Contrast changes with its track. */
+    :root body .st-switch {
+        background: var(--sb-muted);
+        box-shadow: none;
+    }
+    :root body .st-switch::after { background: var(--sb-muted-ink); }
+    :root body .st-switch[aria-checked=true] { background: var(--sb-fill); }
+    :root body .st-switch[aria-checked=true]::after { background: var(--sb-ink); }
+    :root body .st-switch:not(:disabled, [aria-disabled=true]):hover {
+        box-shadow: 0 0 0 1px var(--sb-fill);
+    }
+    :root body :is(.st-switch,.st-chip,.st-vbtn):is(:disabled,[aria-disabled=true]) {
+        cursor: not-allowed;
+        opacity: .62;
+    }
+
+    /* Leave photographs and account menu geometry alone. */
+    :root body .it-header-persistent .it-avatar:not(.it-avatar-photo),
+    :root body :is(.it-profile-photo-preview,.it-artist-avatar):not(:has(img, picture)) {
+        background: var(--sb-fill);
+        color: var(--sb-ink);
+        border-color: var(--sb-edge, var(--sb-fill));
+        box-shadow: none;
+        text-shadow: none;
+    }
+    :root body .it-header-persistent .it-avatar:not(.it-avatar-photo):is(:hover,:focus-visible) {
+        background: var(--sb-hover);
+    }
+    :root body .it-header-persistent .it-avatar:not(.it-avatar-photo):active {
+        background: var(--sb-down);
+    }
+
+    /* The arrow changes with its whole genre link. Keep the photograph visible. */
+    :root body .ac-home .it-genre-grid .it-genre .ac-icon {
+        background: var(--sb-soft);
+        color: var(--sb-fill);
+        border-color: var(--sb-soft-edge);
+        box-shadow: none;
+    }
+    :root body .ac-home .it-genre-grid .it-genre:is(.on,[aria-current=true],:hover,:focus-visible) .ac-icon {
+        background: var(--sb-fill);
+        color: var(--sb-ink);
+        border-color: var(--sb-ink);
+    }
+    :root body .ac-home .it-genre-grid .it-genre:active .ac-icon { background: var(--sb-down); }
+    :root body .ac-home .it-genre-grid .it-genre.on::after { box-shadow: inset 0 0 0 3px var(--sb-fill); }
+    :root body .ac-home .it-genre-grid .it-genre:focus-visible { outline-color: var(--sb-fill); }
+
+    /* Native sliders retain their min, max, keyboard, touch and live fill position. */
+    :root body :is(input[type=range], input[type=checkbox], input[type=radio], progress) {
+        accent-color: var(--sb-fill);
+    }
+    :root body .it-upload-chip:has(input:checked) input { accent-color: var(--sb-ink); }
+    :root body input.form-check-input:checked {
+        background-color: var(--sb-fill);
+        border-color: var(--sb-fill);
+    }
+    /* A dark check stays legible against the gold of a checked playlist option. */
+    :root[data-bs-theme=dark] body input.form-check-input[type=checkbox]:checked:not(:indeterminate) {
+        --bs-form-check-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 6-6' fill='none' stroke='%23280d1b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    :root body #itExpanded[data-room] {
+        --it-ac: var(--sb-fill);
+        --hf-gold: var(--sb-fill);
+    }
+    :root body #itExpanded :is(#itFullSeek, #itFullVolume),
+    :root body #itPlayerPanel input[type=checkbox] { accent-color: var(--sb-fill); }
+    :root body #itSeek, :root body #itFullSeek { --it-ac: var(--sb-fill); }
+    :root body :is(.it-upload-progress,.mp-progress,.ac-count,.it-pulse-stats,.ss-budget,.rw-college) progress::-webkit-progress-value {
+        background: var(--sb-fill);
+    }
+    :root body :is(.it-upload-progress,.mp-progress,.ac-count,.it-pulse-stats,.ss-budget,.rw-college) progress::-moz-progress-bar {
+        background: var(--sb-fill);
+    }
+
+    /* State indicators stay flat. Preserve existing positions and focus rings. */
+    :root body :is(.tt-like.is-liked, .tt-like[aria-pressed=true],
+        .it-shelf.is-current .it-shelf-title, .it-row.is-current .it-row-title,
+        .edition-current :is(.edition-title strong, .press-title strong, .edition-position, .press-number),
+        .au-universe nav.it-tool-row a[aria-current=page]) {
+        color: var(--sb-fill);
+    }
+    :root body :is(.it-tracks-play, .rw-play, .ss-play, .ss-start).is-current:not(:focus-visible) {
+        outline-color: var(--sb-fill);
+    }
+    :root body .ac-tracks .it-tracks-table tr:has(.is-current) { --it-ac: var(--sb-fill); }
+    :root body .it-header-persistent .it-tabs .it-tab[aria-current=page]::after,
+    :root body .it-notification-dot span { background: var(--sb-fill); }
+    :root body .it-notification-badge,
+    :root body .it-campus-map .is-selected .it-campus-pin,
+    :root body .it-main .tc-stamp.tc-ready {
+        background: var(--sb-fill);
+        color: var(--sb-ink);
+        border-color: var(--sb-fill);
+        box-shadow: none;
+    }
+    :root body .it-feature-drawer .it-feature-item[aria-current=page],
+    :root body .st-nav-item.active {
+        background: var(--sb-soft-selected);
+        color: var(--sb-fill);
+        box-shadow: inset 3px 0 var(--sb-fill);
+    }
+    :root body .it-studio-sidebar .it-studio-nav a.is-active {
+        background: var(--sb-soft-selected);
+        border-color: var(--sb-fill);
+        color: var(--sb-fill);
+        box-shadow: none;
+    }
+    :root body .it-journey .it-stops-fill,
+    :root body .it-journey .done .it-stop-dot {
+        background: var(--sb-fill);
+        border-color: var(--sb-ink);
+    }
+    :root body .it-journey .here .it-stop-dot {
+        border-color: var(--sb-ink);
+        box-shadow: 0 0 0 3px var(--sb-fill);
+    }
+}
+@media (max-width: 767.98px) and (forced-colors: none) {
+    :root body .it-bottom-nav a.active svg {
+        background: var(--sb-fill);
+        color: var(--sb-ink);
+        box-shadow: none;
+    }
+}

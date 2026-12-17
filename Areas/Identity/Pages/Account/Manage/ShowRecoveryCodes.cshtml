@@ -1,0 +1,26 @@
+@page
+@model ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = "Recovery codes";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<div class="it-account-page-heading">
+    <p class="it-account-eyebrow">KEEP THESE SAFE</p>
+    <h2 id="account-page-title">@ViewData["Title"]</h2>
+    <p>Use a recovery code to sign in if you lose access to your authenticator app. Each code works once.</p>
+</div>
+<partial name="_StatusMessage" for="StatusMessage" />
+<div class="alert alert-warning" role="alert">
+    <strong>Save these codes before leaving this page.</strong>
+    <p>Keep them somewhere private and secure. You won’t be able to view this set again.</p>
+</div>
+<ul class="it-account-recovery-codes" aria-label="Your recovery codes">
+    @foreach (var recoveryCode in Model.RecoveryCodes ?? Array.Empty<string>())
+    {
+        <li><code class="recovery-code">@recoveryCode</code></li>
+    }
+</ul>
+<div class="it-account-actions">
+    <a asp-page="./TwoFactorAuthentication" class="it-pill">Back to two-factor authentication</a>
+</div>

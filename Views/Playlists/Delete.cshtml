@@ -1,0 +1,21 @@
+﻿@model Playlist
+@{
+    ViewData["Title"] = "Delete playlist";
+}
+
+<div class="it-card it-confirm vault-form">
+    <div class="it-kicker">DELETE PLAYLIST</div>
+    <h1 class="it-h2">Delete &ldquo;@Model.Name&rdquo;?</h1>
+    <p class="it-muted">The tracks themselves are not deleted, only this playlist. This cannot be undone.</p>
+
+    <dl class="it-confirm-dl">
+        <dt>Owner</dt>
+        <dd>@Model.Owner?.FullName</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post" data-nav="true" class="it-confirm-actions">
+        <input type="hidden" asp-for="Id" />
+        <a data-nav class="it-pill it-pill-ghost" asp-action="Index">Cancel</a>
+        <button type="submit" class="it-pill it-pill-danger">Delete playlist</button>
+    </form>
+</div>

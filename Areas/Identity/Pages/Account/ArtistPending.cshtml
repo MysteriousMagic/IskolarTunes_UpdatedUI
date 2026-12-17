@@ -1,0 +1,34 @@
+@page "/Account/ArtistPending"
+@model ArtistPendingModel
+@{
+    ViewData["Title"] = Model.IsDeactivated ? "Reactivate artist account" : "Artist account pending";
+    Layout = "_AuthLayout";
+    ViewData["ExternalIsArtist"] = true;
+}
+
+<div class="it-auth-card">
+    @if (Model.IsRejected)
+    {
+        <h1 class="it-auth-title">Your artist application was not approved</h1>
+        <p class="it-auth-sub">@Model.ReviewNote</p>
+        <form method="post" asp-page-handler="Reapply">
+            <button type="submit" class="it-auth-go">Reapply for artist account</button>
+        </form>
+        <a class="it-auth-go" asp-controller="Home" asp-action="Index">Back to IskolarTunes</a>
+    }
+    else if (Model.IsDeactivated)
+    {
+        <h1 class="it-auth-title">Your artist account is deactivated</h1>
+        <p class="it-auth-sub">Your artist profile and public tracks are hidden. Reactivate your account to return to the Studio.</p>
+        <form method="post" asp-page-handler="Reactivate">
+            <button type="submit" class="it-auth-go">Reactivate your artist account</button>
+        </form>
+    }
+    else
+    {
+        <h1 class="it-auth-title">Your artist account is pending review</h1>
+        <p class="it-auth-sub">An admin will check your account before you can publish tracks. You can explore the Studio in the meantime.</p>
+        <a class="it-auth-go" href="/studio">Open Artist Studio</a>
+    }
+
+</div>

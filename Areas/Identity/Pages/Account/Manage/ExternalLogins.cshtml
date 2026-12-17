@@ -1,0 +1,61 @@
+@page
+@model ExternalLoginsModel
+@{
+    ViewData["Title"] = "Linked accounts";
+    ViewData["ActivePage"] = ManageNavPages.ExternalLogins;
+}
+
+<div class="it-account-page-heading">
+    <p class="it-account-eyebrow">SIGN-IN</p>
+    <h2 id="account-page-title">@ViewData["Title"]</h2>
+    <p>Manage the services you use to sign in to IskolarTunes.</p>
+</div>
+<partial name="_StatusMessage" for="StatusMessage" />
+<section class="it-account-section" aria-labelledby="connected-accounts-heading">
+    <h3 id="connected-accounts-heading">Connected services</h3>
+    @if (Model.CurrentLogins?.Count > 0)
+    {
+        <ul class="it-account-connected-list">
+            @foreach (var login in Model.CurrentLogins)
+            {
+                <li>
+                    <div>
+                        <strong id="@($"login-provider-{login.LoginProvider}")">@login.ProviderDisplayName</strong>
+                        <span class="it-account-help">Connected to your account</span>
+                    </div>
+                    @if (Model.ShowRemoveButton)
+                    {
+                        <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
+                            <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
+                            <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
+                            <button type="submit" class="it-pill it-pill-ghost" aria-label="Remove @login.ProviderDisplayName from your account">Remove</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+        @if (!Model.ShowRemoveButton)
+        {
+            <p class="it-account-help">Set a <a asp-page="./SetPassword">password</a> before removing your only sign-in method.</p>
+        }
+    }
+    else
+    {
+        <p class="it-account-help">You haven’t linked any accounts yet.</p>
+    }
+</section>
+@if (Model.OtherLogins?.Count > 0)
+{
+    <section class="it-account-section" aria-labelledby="add-account-heading">
+        <h3 id="add-account-heading">Connect another service</h3>
+        <p class="it-account-help">Choose a service to add another way to sign in.</p>
+        <form id="link-login-form" asp-page-handler="LinkLogin" method="post">
+            <div id="socialLoginList" class="it-account-actions">
+                @foreach (var provider in Model.OtherLogins)
+                {
+                    <button id="@($"link-login-button-{provider.Name}")" type="submit" class="it-pill it-pill-ghost" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
+                }
+            </div>
+        </form>
+    </section>
+}

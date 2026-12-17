@@ -1,0 +1,21 @@
+@model IskolarTunes.ViewModels.TrackFormViewModel
+@{
+    ViewData["Title"] = "Edit track";
+}
+
+<div class="it-page-head">
+    <h1>Edit track</h1>
+</div>
+@if (TempData["UploadSuccess"] is string uploadSuccess)
+{
+    <div class="alert alert-success it-upload-success" role="status">
+        <span>@uploadSuccess</span>
+        <a asp-controller="Tracks" asp-action="Index">View new releases</a>
+        <a asp-action="Create">Upload another</a>
+    </div>
+}
+<partial name="_UploadForm" model="Model" />
+
+@section Scripts {
+    <script src="~/js/upload-form.js" asp-append-version="true"></script>
+}

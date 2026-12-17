@@ -1,0 +1,23 @@
+@model Track
+@{
+    ViewData["Title"] = "Delete track";
+}
+
+<div class="it-card it-confirm">
+    <div class="it-kicker">DELETE TRACK</div>
+    <h1 class="it-h2">Delete &ldquo;@Model.Title&rdquo;?</h1>
+    <p class="it-muted">This also removes its audio and cover files. This cannot be undone.</p>
+
+    <dl class="it-confirm-dl">
+        <dt>Artist</dt>
+        <dd>@Model.Uploader?.FullName</dd>
+        <dt>Genre</dt>
+        <dd>@(string.IsNullOrEmpty(Model.Genre) ? "Not specified" : Model.Genre)</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post" class="it-confirm-actions">
+        <input type="hidden" asp-for="Id" />
+        <a class="it-pill it-pill-ghost" asp-action="Index">Cancel</a>
+        <button type="submit" class="it-pill it-pill-danger">Delete track</button>
+    </form>
+</div>
